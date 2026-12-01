@@ -2,6 +2,8 @@
 services:
   registry-api:
     image: ghcr.io/compellio/dcap-web:latest
+    build:
+      context: .
     depends_on: [ ethereum ]
     ports:
       - "6060:8080"
@@ -21,7 +23,7 @@ services:
     # Local Ethereum blockchain for testing (replace with live network when deploying)
     image: ghcr.io/foundry-rs/foundry:stable
     entrypoint: [ "anvil" ]
-    command: [ "--host", "0.0.0.0", "--state", "/state/anvil.json" ]
+    command: [ "--host", "0.0.0.0", "--state", "/state/anvil.json", "--preserve-historical-states" ]
     stop_grace_period: 30s
     user: root
     ports:
