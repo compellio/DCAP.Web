@@ -83,7 +83,8 @@ namespace Compellio.DCAP.Web.RestApi.Models.V1
                 var splitAddress = tarId.Split(':');
                 if (splitAddress.Length > 2 && splitAddress[2].StartsWith("eip"))
                 {
-                    contract.ContractAddress = "0x" + splitAddress.LastOrDefault();
+                    var address = splitAddress.Last();
+                    contract.ContractAddress = address.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? address : "0x" + address;
                     var transactionHash = await contract.SetNewChecksum(checksumByteArray, RPCEndPoint, long.Parse(ChainId));
                 }
 

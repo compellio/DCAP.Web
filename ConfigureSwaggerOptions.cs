@@ -1,6 +1,6 @@
 ﻿using Asp.Versioning.ApiExplorer;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Reflection;
 
@@ -44,12 +44,12 @@ namespace Compellio.DCAP.Web
                 Contact = new OpenApiContact
                 {
                     Name = "Contact the developer",
-                    Email = "hello@compell.io",
+                    Email = "hello@compellio.com",
                 },
                 License = new OpenApiLicense
                 {
-                    Name = "Example License",
-                    Url = new Uri("https://gateway.compell.io/registry/licenses/license.html")
+                    Name = "GPLv3",
+                    Url = new Uri("https://github.com/compellio/DCAP.Web/blob/master/LICENSE.txt")
                 },
             };
 
